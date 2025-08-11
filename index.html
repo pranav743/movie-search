@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OpenLibrary Search</title>
+    <script type="module" src="./main.js"></script>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 720px;
+        margin: 2rem auto;
+        line-height: 1.6;
+        /* Improves readability by adding space between lines */
+        background-color: #f4f7f6;
+        /* A soft background color */
+        color: #333;
+        /* Darker text for better contrast */
+        padding: 0 1rem;
+        /* Adds some padding on smaller screens */
+      }
+
+      main {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        /* Softens the corners of the main container */
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        /* Adds a subtle shadow for depth */
+      }
+
+      h1 {
+        color: #2c3e50;
+        /* A darker, more professional color for the heading */
+        border-bottom: 2px solid #3498db;
+        /* A blue underline to add a splash of color */
+        padding-bottom: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        color: #555;
+      }
+
+      #q {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        border: 2px solid #ccc;
+        /* A clean, subtle border */
+        border-radius: 5px;
+        box-sizing: border-box;
+        /* Ensures padding doesn't affect width */
+        transition: border-color 0.3s ease;
+        /* Smooth transition for focus effect */
+      }
+
+      #q:focus {
+        border-color: #3498db;
+        /* Blue border on focus */
+        outline: none;
+        /* Removes the default focus outline */
+      }
+
+      #status {
+        margin: 1rem 0;
+        min-height: 1.2em;
+        color: #7f8c8d;
+        /* Muted color for status messages */
+        font-style: italic;
+        text-align: center;
+      }
+
+      #results {
+        list-style: none;
+        /* Removes default bullet points */
+        padding: 0;
+        margin-top: 1.5rem;
+      }
+
+      #results li {
+        background-color: #e8f4f8;
+        /* Light blue background for list items */
+        border: 1px solid #cce7f0;
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.75rem;
+        border-radius: 5px;
+        transition: background-color 0.2s ease;
+      }
+
+      #results li:hover {
+        background-color: #d6eaf8;
+        /* Slightly darker background on hover */
+      }
+
+      #retry {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        margin-top: 1.5rem;
+        font-size: 1rem;
+        color: #fff;
+        background-color: #3498db;
+        /* A prominent blue color for the button */
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition:
+          background-color 0.3s ease,
+          transform 0.1s ease;
+      }
+
+      #retry:hover {
+        background-color: #2980b9;
+        /* Darker blue on hover */
+      }
+
+      #retry:active {
+        transform: translateY(1px);
+        /* A slight press effect when clicked */
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <h1>Movie Search</h1>
+      <label
+        >Search:
+        <input id="q" placeholder="Type a book title…" />
+      </label>
+      <div id="status"></div>
+      <ul id="results"></ul>
+      <button id="retry" hidden>Retry</button>
+    </main>
+    <h3>Favourites -</h3>
+    <ul id="favourites"></ul>
+  </body>
+</html>
